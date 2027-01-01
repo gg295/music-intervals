@@ -20,10 +20,14 @@ statistics with your usual wrong answers for each interval.
   After a miss you see the two shapes side by side.
 - **Answers on a piano octave.** The first key is the low note, and each other key
   sits where the high note would be if the low note were C.
+- **Two pages.** The first has everything needed to start: instruments, interval
+  mode, Classic, the mix of the day and weak spots. The second has the wall and stats.
+- **The instrument picker.** Click the instruments panel and it grows into the full
+  set, with the piano range you get. OK, `Esc` or a click outside closes it.
 - **The wall.** Twelve posters that start as line art and gain ink as you improve.
 - **The set list.** All 20 questions after a game, each one playable again.
-- **Three sessions.** Main set, Soundcheck (plays more of what you miss) and
-  Tonight only (the same all day, double XP the first time).
+- **Three sessions.** Classic, Weak spots (plays more of what you miss) and
+  Mix of the day (the same all day, double XP the first time).
 - **Speed bonus.** Up to 50 extra points for answering within 5 seconds.
 - **XP and a day streak.** Posters need right answers and accuracy, and never
   lose their ink.
@@ -39,7 +43,7 @@ The original's data is only read, never changed. Versions 2 and 3 share progress
 
 ```
 js/core/      the game itself: data, audio, saved progress, rules. Draws nothing.
-js/           this version's look: curves, keys, home page, play screen, effects
+js/           this version's look: curves, keys, instrument stickers, home page, play screen, effects
 css/          styles and embedded fonts
 samples/      instrument samples (MP3 inside .js files so they load from disk)
 ```

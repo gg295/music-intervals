@@ -1,4 +1,5 @@
-/* The home page: playable hero, line-up poster, styles, tickets, the wall, box office. */
+/* The home page. Page one: instruments, interval mode, and the three ways to play.
+   Page two: the wall and the numbers. */
 (function () {
   'use strict';
   const { INTERVALS, INSTRUMENTS, MODES, noteName, sharedRange } = window.PP;
@@ -9,38 +10,27 @@
   // Get the piano ready in the background the first time someone touches the page.
   addEventListener('pointerdown', () => { A.resume().then(() => A.loadInstrument('piano')).catch(() => {}); }, { once: true, capture: true });
 
-  /* ------------------------- Hero: play a key, see its shape ------------------------- */
-  const heroCurve = new Curves.Curve($('hero-curve'), { k: innerWidth < 800 ? 1 : 1.9 });
-  let touched = false;
-  function heroShow(st) {
-    heroCurve.show(st);
-    const iv = PP.interval(st);
-    $('hero-name').innerHTML = `<b>${iv.name}</b>${iv.ratio.join(' : ')}`;
-    kick($('hero-name'), 'in');
-    heroKeys.all.forEach((b, i) => b.classList.toggle('hit', i === st));
-  }
-  const heroKeys = Keys.build($('hero-keys'), { root: '<b>C</b><span>Low note</span>', onKey(st) {
-    touched = true; A.resume(); A.stopAll(); A.touchNote(60, 0, st ? 1.4 : 0.8);
-    if (st) { A.touchNote(60 + st, 0.28, 1.200); heroShow(st); }
-  } });
-  heroShow(7);
-  // Until someone plays it, the shape wanders through a few intervals.
+  /* ------------------------- The shape behind Classic wanders through the intervals ------------------------- */
+  const curve = new Curves.Curve($('hero-curve'), { k: innerWidth < 800 ? 0.6 : 1.1 });
+  curve.show(7);
   if (!reduce) (function tour(i) {
-    setTimeout(() => { if (touched) return; if (scrollY < innerHeight && FX.screen() === 'home' && !document.hidden) heroShow([4, 12, 5, 9, 3, 7][i % 6]); tour(i + 1); }, 3400);
+    setTimeout(() => { if (scrollY < innerHeight && FX.screen() === 'home' && !document.hidden) curve.show([4, 12, 5, 9, 3, 7][i % 6]); tour(i + 1); }, 3400);
   })(0);
-  new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? heroCurve.wake() : heroCurve.sleep()))).observe($('hero-curve'));
+  new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? curve.wake() : curve.sleep()))).observe($('hero-curve'));
+  $('play').addEventListener('pointerdown', () => { const [x, y] = center($('play')); burst(x, y, 34, 760, 12); });
 
-  /* ------------------------- Line-up: names on a festival poster ------------------------- */
+  /* ------------------------- Instruments: the panel shows who plays, the picker grows out of it ------------------------- */
+  const picker = $('picker'), sheet = $('pick-sheet'), opener = $('who-open');
   INSTRUMENTS.forEach((inst) => {
     const b = document.createElement('button');
-    b.className = 'act'; b.dataset.id = inst.id; b.setAttribute('role', 'checkbox');
-    b.innerHTML = `<b>${inst.name}</b><small>${noteName(inst.lo)} to ${noteName(inst.hi)}</small>`;
+    b.className = 'inst'; b.dataset.id = inst.id; b.setAttribute('role', 'checkbox');
+    b.innerHTML = `<span class="tick"><svg viewBox="0 0 24 24"><path d="M5 13l5 5L20 6"/></svg></span>${ICONS[inst.id]}<b>${inst.name}</b><small>${noteName(inst.lo)} to ${noteName(inst.hi)}</small>`;
     b.onclick = () => {
-      if (S.toggleInstrument(inst.id)) { A.resume().then(() => { sound.pop(); taste(inst.id); }); kick(b, 'stamp'); sync(); return; }
+      if (S.toggleInstrument(inst.id)) { A.resume().then(() => { sound.pop(); taste(inst.id); }); kick(b, 'wob'); sync(); return; }
       kick(b, 'nope'); A.resume().then(sound.wrong);
-      FX.toast(S.settings().instruments.includes(inst.id) ? 'Somebody has to play. Keep at least one act.' : `${inst.name} doesn’t share a full octave with tonight’s line-up.`);
+      FX.toast(S.settings().instruments.includes(inst.id) ? 'Somebody has to play. Keep at least one.' : `${inst.name} doesn’t share a full octave with the others you picked.`);
     };
-    $('bill').appendChild(b);
+    $('band-grid').appendChild(b);
   });
   async function taste(id) {
     if (!S.settings().instruments.includes(id)) return;
@@ -49,8 +39,38 @@
     const { lo, hi } = PP.instrument(id), m = Math.round((lo + hi) / 2);
     A.playInterval({ inst: id, midi: m }, { inst: id, midi: m + 7 }, true);
   }
+  // The part of the sheet that covers the closed panel, as a clip.
+  function panelClip() {
+    const s = sheet.getBoundingClientRect(), o = opener.getBoundingClientRect(), px = (n) => Math.max(0, n).toFixed(1) + 'px';
+    return `inset(${px(o.top - s.top)} ${px(s.right - o.right)} ${px(s.bottom - o.bottom)} ${px(o.left - s.left)})`;
+  }
+  let shown = false;
+  function openPicker() {
+    if (shown) return;
+    shown = true; picker.hidden = false; picker.classList.add('on'); $('home').inert = true; sheet.scrollTop = 0;
+    document.documentElement.classList.add('locked'); opener.setAttribute('aria-expanded', true);
+    if (!reduce) {
+      sheet.animate([{ clipPath: panelClip() }, { clipPath: 'inset(-20px)' }], { duration: 420, easing: 'cubic-bezier(.2,.9,.2,1)' });
+      document.querySelectorAll('.inst').forEach((b, i) => b.animate([{ opacity: 0, transform: 'translateY(40px) scale(.8)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 60 + i * 28, easing: 'cubic-bezier(.3,1.5,.5,1)', fill: 'backwards' }));
+    }
+    A.resume().then(sound.pop); $('pick-h').focus({ preventScroll: true });
+  }
+  async function closePicker() {
+    if (!shown) return;
+    shown = false; picker.classList.remove('on'); $('home').inert = false;
+    document.documentElement.classList.remove('locked'); opener.setAttribute('aria-expanded', false);
+    if (!reduce) await sheet.animate([{ clipPath: 'inset(-20px)' }, { clipPath: panelClip() }], { duration: 260, easing: 'cubic-bezier(.5,0,.2,1)' }).finished;
+    if (shown) return;
+    picker.hidden = true; opener.focus({ preventScroll: true }); if (!reduce) kick($('who-now'), 'land');
+  }
+  opener.onclick = openPicker; $('pick-ok').onclick = closePicker;
+  picker.addEventListener('click', (e) => { if (e.target === picker) closePicker(); });
+  addEventListener('keydown', (e) => {
+    if (!shown) return;
+    if (e.key === 'Escape') { e.preventDefault(); closePicker(); }
+  });
 
-  /* ------------------------- Style: strips that open up ------------------------- */
+  /* ------------------------- Interval mode: strips that open up ------------------------- */
   // Each strip is a tiny piano roll: [when, how high, how long].
   const ROLL = { up: [[0, 1, 1], [1, 0, 1]], down: [[0, 0, 1], [1, 1, 1]], updown: [[0, 1, 1], [1, 0, 1], [2, 0, 1], [3, 1, 1]], chord: [[0, 0, 2], [0, 1, 2]], random: [[0, 1, 1], [1, 0, 1], [2, 0, 1], [3, 1, 1], [4, 0, 1], [4, 1, 1]] };
   MODES.forEach((m) => {
@@ -62,19 +82,20 @@
     $('modes').appendChild(b);
   });
 
-  const pc = (m) => (m - 21) / 88 * 100;
+  const isBlack = (m) => [1, 3, 6, 8, 10].includes(m % 12);
   function sync() {
     const { instruments, mode } = S.settings();
-    document.querySelectorAll('.act').forEach((b) => {
+    document.querySelectorAll('.inst').forEach((b) => {
       const on = instruments.includes(b.dataset.id), off = !on && !S.canAdd(b.dataset.id);
       b.classList.toggle('on', on); b.setAttribute('aria-checked', on); b.classList.toggle('off', off); b.setAttribute('aria-disabled', off);
     });
     document.querySelectorAll('.mode').forEach((b) => { const on = b.dataset.id === mode; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
-    const r = sharedRange(instruments), names = instruments.map((id) => PP.instrument(id).name);
-    $('range').innerHTML = `<div class="rg-rows">${instruments.map((id) => { const i = PP.instrument(id); return `<div><span>${i.name}</span><i style="--a:${pc(i.lo)}%;--b:${pc(i.hi + 1)}%"></i></div>`; }).join('')}<div class="sum"><span>In play</span><i style="--a:${pc(r.lo)}%;--b:${pc(r.hi + 1)}%"><b>${noteName(r.lo)} to ${noteName(r.hi)}</b></i></div></div>`;
-    const style = MODES.find((m) => m.id === mode).name.toLowerCase();
-    $('hero-setup').textContent = `Tonight: ${list(names)}, ${style}`;
-    $('classic-line').textContent = `${list(names)}, ${style}. All twelve intervals come up.`;
+    const r = sharedRange(instruments), names = instruments.map((id) => PP.instrument(id).name), n = instruments.length;
+    $('range').innerHTML = `<p><b>${noteName(r.lo)} to ${noteName(r.hi)}</b> ${n > 1 ? 'is the range they share. Two of them play each question.' : 'is in play. Add more instruments for duets.'}</p>
+      <div class="kb" aria-hidden="true">${Array.from({ length: 88 }, (_, i) => i + 21).map((m) => `<i class="${isBlack(m) ? 'bk ' : ''}${m >= r.lo && m <= r.hi ? 'in' : ''}"></i>`).join('')}</div>`;
+    $('who-now').className = `who n${Math.min(n, 5)}`;
+    $('who-now').innerHTML = instruments.map((id, i) => `<span class="w" style="--i:${i}">${ICONS[id]}<b>${PP.instrument(id).name}</b></span>`).join('');
+    $('classic-line').textContent = `${n > 3 ? n + ' instruments' : list(names)}, ${MODES.find((m) => m.id === mode).name.toLowerCase()}. 20 rounds, all twelve intervals.`;
   }
 
   /* ------------------------- The wall ------------------------- */
@@ -83,7 +104,7 @@
   // stage 0 line art, 1 the line gets colour, 2 the paper too, 3 halftone dots, 4 sold out
   function poster(st, stage) {
     const iv = PP.interval(st), [bg, line] = INKS[st];
-    return `<span class="ps s${stage} n${st}" style="--bg:${bg};--ln:${line}"><span class="ps-top"><i>${iv.short}</i><i>${iv.ratio.join(':')}</i></span>${Curves.still(st, { k: 0.62 })}<b>${iv.name}</b>${stage === 4 ? '<em>Sold out</em>' : ''}</span>`;
+    return `<span class="ps s${stage} n${st}" style="--bg:${bg};--ln:${line}"><span class="ps-top"><i>${iv.short}</i><i>${iv.ratio.join(':')}</i></span>${Curves.still(st, { k: 0.44 })}<b>${iv.name}</b>${stage === 4 ? '<em>Sold out</em>' : ''}</span>`;
   }
   let chosen = 7;
   INTERVALS.forEach((iv) => {
@@ -102,27 +123,31 @@
   function about() {
     const iv = PP.interval(chosen), t = S.summarize().intervals[chosen - 1];
     [...$('posters').children].forEach((b, i) => b.classList.toggle('on', i === chosen - 1));
-    $('about').innerHTML = `<h3>${iv.name}</h3><p>Starts like <b>${iv.hook}</b></p><p>${t.n ? `You get it <b>${S.pct(t.ok, t.n)}%</b> of the time` : 'Not heard in a set yet'}<small>${S.nextStage(chosen).replace('level up', 'add ink').replace('Mastered', 'Sold out. Nothing left to prove.')}</small></p>
-      <div><button class="btn" data-how="up">Up</button><button class="btn" data-how="down">Down</button><button class="btn" data-how="chord">Together</button></div>`;
+    $('about').innerHTML = `<div class="ab-n"><h3>${iv.name}</h3><p>Starts like <b>${iv.hook}</b></p></div><p>${t.n ? `You get it <b>${S.pct(t.ok, t.n)}%</b> of the time` : 'Not heard in a set yet'}<small>${S.nextStage(chosen).replace('level up', 'add ink').replace('Mastered', 'Sold out. Nothing left to prove.')}</small></p>
+      <div class="ab-b"><button class="btn" data-how="up">Up</button><button class="btn" data-how="down">Down</button><button class="btn" data-how="chord">Together</button></div>`;
     $('about').querySelectorAll('.btn').forEach((b) => { b.onclick = () => hear(chosen, b.dataset.how); });
   }
 
-  /* ------------------------- Box office ------------------------- */
+  /* ------------------------- Everything that depends on saved progress ------------------------- */
   const flap = (n, width) => `<span class="fl" role="img" aria-label="${n.toLocaleString()}">${String(n).padStart(width, ' ').split('').map((c, i) => `<i style="--i:${i}">${c === ' ' ? '' : c}</i>`).join('')}</span>`;
   function refresh() {
     sync();
     const s = S.summarize(), lv = S.levelInfo(), d = S.dayStreak(), best = S.get('best', null);
     $('level').textContent = `Level ${lv.level}, ${lv.title}`;
+    $('classic-best').textContent = best ? `${best.points.toLocaleString()} to beat` : '';
     [...$('posters').children].forEach((b, i) => { b.innerHTML = poster(i + 1, S.stageOf(i + 1)); });
     about();
-    $('flaps').innerHTML = [[s.n, 5, 'intervals named'], [S.pct(s.ok, s.n), 3, 'percent of them right'], [best ? best.points : 0, 5, best ? 'points, your best night' : 'points to beat. Set a record.']].map(([n, w, t]) => `<div>${flap(n, w)}<p>${t}</p></div>`).join('');
+    $('flaps').innerHTML = [[s.n, Math.max(3, String(s.n).length), 'intervals named'], [S.pct(s.ok, s.n), 3, 'percent right'], [best ? best.points : 0, 4, best ? 'points, your best' : 'points to beat']].map(([n, w, t]) => `<div style="flex-grow:${w}">${flap(n, w)}<p>${t}</p></div>`).join('');
+    $('mixer').setAttribute('aria-label', 'How often you get each interval right. Opens every statistic.');
+    $('mixer').innerHTML = `<span class="chans">${s.intervals.map((t) => { const p = S.pct(t.ok, t.n), lit = Math.round(p / 10); return `<span class="ch"><em>${t.n ? p : '–'}</em><span>${Array.from({ length: 10 }, (_, i) => `<i class="${9 - i < lit ? 'lit' : ''}"></i>`).join('')}</span><b>${t.item.short}</b></span>`; }).join('')}</span><span class="mx-t">${s.n ? 'Percent right, by interval' : 'Play a game and this fills up'}</span>`;
     $('week').innerHTML = d.week.map((x) => `<span class="${x.on ? 'on' : ''}${x.today ? ' today' : ''}">${x.label}</span>`).join('');
-    $('week-line').innerHTML = d.n ? `<b>${d.n} night${d.n > 1 ? 's' : ''} running.</b> ${d.today ? 'Tonight’s ticket is punched.' : 'Play tonight to keep the run going.'}` : '<b>No run going yet.</b> Finish a set to punch tonight’s ticket.';
-    $('classic-best').innerHTML = best ? `<b>${best.points.toLocaleString()}</b> to beat` : '<b>0</b> to beat. Easy.';
-    const { best: top, worst } = S.extremes(s.intervals, 3);
-    $('weak-line').textContent = worst.length ? `Heavy on ${list(worst.map((t) => t.item.name.toLowerCase()), ' and ')}, the ones you miss most.` : top.length ? 'Leans on whatever you miss most.' : 'Plays more of what you miss. Gets picky after a set or two.';
+    $('week-line').innerHTML = d.n ? `<b>${d.n} day${d.n > 1 ? 's' : ''} running.</b> ${d.today ? 'Today is punched.' : 'Play today to keep it going.'}` : '<b>No run going yet.</b> Finish a game to start one.';
+    const { worst } = S.extremes(s.intervals, 3);
+    $('worst').innerHTML = (worst.length ? worst.map((t) => t.item.short) : ['?', '?', '?']).map((t, i) => `<i style="--i:${i}">${t}</i>`).join('');
+    $('weak-line').textContent = worst.length ? `Heavy on ${list(worst.map((t) => t.item.name.toLowerCase()), ' and ')}.` : 'Plays more of whatever you miss most.';
     const mix = PPGame.dailySetup();
     $('daily-line').textContent = `${list(mix.instruments.map((id) => PP.instrument(id).name))}, ${MODES.find((m) => m.id === mix.mode).name.toLowerCase()}. Gone at midnight.`;
+    $('daily-acts').innerHTML = mix.instruments.map((id) => ICONS[id]).join('');
     $('daily-stub').innerHTML = S.dailyDone() ? '<b>✓</b>played' : '<b>×2</b>XP';
   }
 
@@ -144,9 +169,8 @@
   addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(stack); } }, { passive: true });
   const ro = new ResizeObserver(measure); pans.forEach((p) => ro.observe(p.el)); addEventListener('resize', measure);
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.3 });
-  document.querySelectorAll('h1,h2,.flaps,.bill').forEach((e) => { if (e.closest('#home')) io.observe(e); });
+  document.querySelectorAll('h2,.flaps').forEach((e) => { if (e.closest('#home')) io.observe(e); });
 
-  $('eq').innerHTML = Array.from({ length: 32 }, (_, i) => `<i style="--d:${-(i * 37 % 100) / 50}s;--s:${0.7 + (i * 53 % 70) / 100}s"></i>`).join('');
   refresh();
   window.PPHome = { refresh, list, poster, flap, measure };
 })();

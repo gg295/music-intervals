@@ -12,73 +12,70 @@
 </head>
 <body data-heat="0">
 
-<!-- ==================== HOME: a stack of posters that slide over each other ==================== -->
+<!-- ==================== HOME: two pages. Everything you need to start, then the wall and the numbers ==================== -->
 <main id="home" class="screen active">
   <nav class="rail">
     <a class="mark" href="#top" aria-label="Pitch Pulse, top of the page"><svg viewBox="0 0 64 64"><path d="M10 32C10 6 54 58 54 32S10 58 10 32Z"/></svg></a>
-    <div class="rail-links"><a href="#lineup">Line-up</a><a href="#style">Style</a><a href="#sets">Sets</a><a href="#wall">Wall</a><a href="#office">Box office</a></div>
+    <div class="rail-links"><a href="#top">Play</a><a href="#wall">Wall</a><button data-stats>Stats</button></div>
     <button id="btn-sfx" class="ico" aria-label="Reward sounds"></button>
     <button class="push rail-play" data-start="classic"><span class="tri" aria-hidden="true"></span><em>Play</em></button>
   </nav>
 
   <i class="anchor" id="top"></i>
-  <section class="pan p-orange hero"><div class="pi">
-    <div class="hero-top"><span id="level"></span><span id="hero-setup"></span></div>
-    <div id="hero-curve" class="hero-curve"></div>
-    <h1><span class="ln"><b>Two notes.</b></span><span class="ln"><b>One guess.</b></span></h1>
-    <div class="hero-row">
-      <p class="lead">Press a key below. Every interval draws its own shape. Learn to hear the shape, twenty guesses at a time.</p>
-      <p id="hero-name" class="tag" aria-live="polite"></p>
-      <button class="push big" data-start="classic" style="--c:#fff">Start the set</button>
-    </div>
-    <div id="hero-keys" class="keys" role="group" aria-label="Play an interval above middle C"></div>
-  </div></section>
-
-  <i class="anchor" id="lineup"></i>
-  <section class="pan p-pink"><div class="pi">
-    <h2><span class="ln"><b>Who’s on tonight?</b></span></h2>
-    <p class="lead">One act plays both notes. Book two or more and every question is a duet, kept inside the range they share.</p>
-    <div id="bill" class="bill" role="group" aria-label="Instruments"></div>
-    <div id="range" class="range"></div>
-  </div></section>
-
-  <i class="anchor" id="style"></i>
-  <section class="pan p-lilac"><div class="pi">
-    <h2><span class="ln"><b>Pick a style.</b></span></h2>
-    <div id="modes" class="modes" role="radiogroup" aria-label="How the notes are played"></div>
-  </div></section>
-
-  <i class="anchor" id="sets"></i>
-  <section class="pan p-green"><div class="pi">
-    <h2><span class="ln"><b>Doors are open.</b></span></h2>
-    <div class="tix">
-      <article class="tk main"><div class="tk-b"><h3>Main set</h3><p id="classic-line"></p><p class="tk-best" id="classic-best"></p><button class="push big" data-start="classic" style="--c:#fff">Start the set</button></div><div class="stub"><b>20</b>rounds</div></article>
-      <article class="tk"><div class="tk-b"><h3>Soundcheck</h3><p id="weak-line"></p><button class="push" data-start="weak" style="--c:var(--lilac)">Drill my weak spots</button></div><div class="stub"><b>20</b>fixes</div></article>
-      <article class="tk"><div class="tk-b"><h3>Tonight only</h3><p id="daily-line"></p><button class="push" data-start="daily" style="--c:var(--pink)">Play tonight’s mix</button></div><div class="stub" id="daily-stub"></div></article>
-    </div>
+  <section class="pan p-ink"><div class="pi quad">
+    <h1 class="sr">Pitch Pulse Live. Hear two notes, name the interval.</h1>
+    <button class="q q-who p-pink" id="who-open" aria-haspopup="dialog" aria-expanded="false" aria-controls="picker">
+      <span class="q-top"><span>Instruments</span><span class="chip">Change <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span></span>
+      <span class="who" id="who-now"></span>
+    </button>
+    <section class="q q-mode p-lilac" aria-labelledby="mode-h">
+      <div class="q-top"><h2 id="mode-h">Interval mode</h2></div>
+      <div id="modes" class="modes" role="radiogroup" aria-labelledby="mode-h"></div>
+    </section>
+    <section class="q q-play p-orange">
+      <div id="hero-curve" class="hero-curve" aria-hidden="true"></div>
+      <div class="q-top"><span id="level"></span><span id="classic-best"></span></div>
+      <h2 class="huge">Classic</h2>
+      <p id="classic-line"></p>
+      <button class="push juicy" id="play" data-start="classic"><span class="tri" aria-hidden="true"></span>Play</button>
+    </section>
+    <section class="q q-mix p-green">
+      <div><h2>Mix of the day</h2><p id="daily-line"></p><div class="mixers" id="daily-acts" aria-hidden="true"></div></div>
+      <div class="side"><div class="stampy" id="daily-stub"></div><button class="push big" data-start="daily" style="--c:var(--pink)" aria-label="Play the mix of the day"><span class="tri" aria-hidden="true"></span>Play</button></div>
+    </section>
+    <section class="q q-weak p-white">
+      <div><h2>Weak spots</h2><p id="weak-line"></p><div class="worst" id="worst" aria-hidden="true"></div></div>
+      <div class="side"><button class="push big" data-start="weak" style="--c:var(--lilac)" aria-label="Play your weak spots"><span class="tri" aria-hidden="true"></span>Play</button></div>
+    </section>
+    <a class="peek" href="#wall"><span>The wall and your stats</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 9 8-9"/></svg></a>
   </div></section>
 
   <i class="anchor" id="wall"></i>
-  <section class="pan p-ink"><div class="pi">
-    <div class="wall-head"><h2><span class="ln"><b>The wall.</b></span></h2><p class="lead">Twelve intervals, twelve posters. They start as bare line art. Get an interval right and its poster gains ink, until it sells out.</p></div>
-    <div id="posters" class="posters"></div>
-    <div id="about" class="about" aria-live="polite"></div>
-  </div></section>
-
-  <i class="anchor" id="office"></i>
-  <section class="pan p-orange"><div class="pi">
-    <h2><span class="ln"><b>Box office.</b></span></h2>
-    <div id="flaps" class="flaps"></div>
-    <div class="nights"><div id="week" class="week"></div><p id="week-line"></p><button class="btn" data-stats>See every statistic</button></div>
-  </div></section>
-
-  <section class="pan p-pink encore"><div class="pi">
-    <h2><span class="ln"><b>Encore?</b></span></h2>
-    <button class="push big" data-start="classic">One more set</button>
-    <div id="eq" class="eq" aria-hidden="true"></div>
-    <footer><b>Pitch Pulse Live</b><a href="#lineup">Line-up</a><a href="#sets">Sets</a><a href="#wall">Wall</a><button data-stats>Statistics</button><small>Instrument samples from open libraries, credited in LICENSES.md.</small></footer>
+  <section class="pan p-ink"><div class="pi two">
+    <section class="wallside">
+      <div class="wall-head"><h2><span class="ln"><b>The wall.</b></span></h2><p class="lead">Tap a poster to hear it. Get that interval right in a game and it gains ink, until it sells out.</p></div>
+      <div id="posters" class="posters"></div>
+      <div id="about" class="about" aria-live="polite"></div>
+    </section>
+    <section class="statside p-orange">
+      <h2><span class="ln"><b>Stats.</b></span></h2>
+      <div id="flaps" class="flaps"></div>
+      <button class="desk mixer" id="mixer" data-stats></button>
+      <div class="nights"><div id="week" class="week"></div><p id="week-line"></p></div>
+      <div class="st-foot"><button class="btn" data-stats>See every statistic</button><small>Instrument samples from open libraries, credited in LICENSES.md.</small></div>
+    </section>
   </div></section>
 </main>
+
+<!-- ==================== INSTRUMENT PICKER: grows out of the instruments panel ==================== -->
+<div id="picker" class="picker" hidden>
+  <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="pick-h" id="pick-sheet">
+    <div class="pick-top"><div><h2 id="pick-h" tabindex="-1">Who’s playing?</h2><p>One instrument plays both notes. Pick two or more and every question is a duet.</p></div>
+      <button class="push big" id="pick-ok">OK</button></div>
+    <div id="band-grid" class="band-grid" role="group" aria-label="Instruments"></div>
+    <div id="range" class="range"></div>
+  </div>
+</div>
 
 <!-- ==================== GAME ==================== -->
 <main id="game" class="screen">
@@ -136,6 +133,7 @@
 <script src="js/curve.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/keys.js"></script>
+<script src="js/icons.js"></script>
 <script src="js/home.js"></script>
 <script src="js/stats.js"></script>
 <script src="js/play.js"></script>
