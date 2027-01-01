@@ -27,7 +27,6 @@ used here.
 
 ## Fonts
 
-Embedded in `css/fonts.css`, all under the [SIL Open Font License 1.1](https://openfontlicense.org):
+Embedded in `css/fonts.css` under the [SIL Open Font License 1.1](https://openfontlicense.org):
 
-- *Bagel Fat One* by Kyungwon Kim and JAMO
-- *Familjen Grotesk* by Familjen STHLM AB
+- *Archivo*, © 2020 The Archivo Project Authors (github.com/Omnibus-Type/Archivo)

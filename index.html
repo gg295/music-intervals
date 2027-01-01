@@ -3,211 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pitch Pulse</title>
-<meta name="claude:search" content="Pitch Pulse is an interval ear-training game. You hear two notes on real sampled instruments, name the distance between them, and get a score after 20 rounds. Bright neobrutalist look with chunky 3D buttons and a cast of twelve stretchy creatures, one per musical interval.">
+<title>Pitch Pulse Live</title>
+<meta name="claude:search" content="Pitch Pulse Live is an interval ear-training game styled as a night of gig posters. You hear two notes on real sampled instruments, answer on a big 3D piano octave, and get a score after 20 rounds. Every interval draws its own wave figure, collected as posters on a wall.">
 <meta name="description" content="Hear two notes, name the interval. An ear-training game with real instrument sounds.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='10' width='52' height='44' rx='20' fill='%23ff6f61' stroke='%2315131f' stroke-width='5'/%3E%3Ccircle cx='22' cy='30' r='9' fill='white' stroke='%2315131f' stroke-width='4'/%3E%3Ccircle cx='42' cy='30' r='9' fill='white' stroke='%2315131f' stroke-width='4'/%3E%3Ccircle cx='24' cy='30' r='4' fill='%2315131f'/%3E%3Ccircle cx='44' cy='30' r='4' fill='%2315131f'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ff5a1f'/%3E%3Cpath d='M10 32C10 6 54 58 54 32S10 58 10 32Z' fill='none' stroke='%23170f14' stroke-width='8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-heat="0">
 
-<!-- ==================== HOME: one long scroll, tied together by the cable ==================== -->
+<!-- ==================== HOME: a stack of posters that slide over each other ==================== -->
 <main id="home" class="screen active">
-  <nav class="nav">
-    <a class="logo" href="#top"><i class="logo-face"></i>Pitch Pulse</a>
-    <div class="nav-links">
-      <a href="#band">Your band</a><a href="#direction">Direction</a><a href="#cast">The cast</a><a href="#numbers">Numbers</a>
-    </div>
-    <div class="nav-end">
-      <span id="nav-level" class="chip"></span>
-      <button id="btn-sfx" class="square" aria-pressed="true" aria-label="Reward sounds"></button>
-      <button class="push small" data-start="classic" style="--c:var(--tomato)">Play</button>
-    </div>
+  <nav class="rail">
+    <a class="mark" href="#top" aria-label="Pitch Pulse, top of the page"><svg viewBox="0 0 64 64"><path d="M10 32C10 6 54 58 54 32S10 58 10 32Z"/></svg></a>
+    <div class="rail-links"><a href="#lineup">Line-up</a><a href="#style">Style</a><a href="#sets">Sets</a><a href="#wall">Wall</a><a href="#office">Box office</a></div>
+    <button id="btn-sfx" class="ico" aria-label="Reward sounds"></button>
+    <button class="push rail-play" data-start="classic"><span class="tri" aria-hidden="true"></span><em>Play</em></button>
   </nav>
 
-  <svg id="cable" aria-hidden="true"><path class="cb-sh"/><path class="cb-out"/><path class="cb-in"/><g class="cb-plug"><rect x="-13" y="-34" width="26" height="36" rx="7"/><rect x="-6" y="0" width="12" height="15"/><rect x="-4" y="15" width="8" height="13" rx="4"/></g></svg>
-
-  <section id="top" class="hero">
-    <div class="sky" aria-hidden="true">
-      <svg class="sun" viewBox="0 0 200 200"><g class="spin"><path d="M100 4l14 30 26-20 2 33 32-7-11 31 33 7-25 22 25 22-33 7 11 31-32-7-2 33-26-20-14 30-14-30-26 20-2-33-32 7 11-31-33-7 25-22-25-22 33-7-11-31 32 7 2-33 26 20z"/></g><circle cx="100" cy="100" r="46"/></svg>
-      <svg class="cloud c1" viewBox="0 0 220 110"><path d="M30 100C0 100 0 62 30 60C28 28 72 18 88 42C104 8 164 14 162 54C204 44 218 100 180 100Z"/></svg>
-      <svg class="cloud c2" viewBox="0 0 220 110"><path d="M30 100C0 100 0 62 30 60C28 28 72 18 88 42C104 8 164 14 162 54C204 44 218 100 180 100Z"/></svg>
-      <svg class="cloud c3" viewBox="0 0 220 110"><path d="M30 100C0 100 0 62 30 60C28 28 72 18 88 42C104 8 164 14 162 54C204 44 218 100 180 100Z"/></svg>
-      <svg class="hill" viewBox="0 0 1440 240" preserveAspectRatio="none"><path d="M-10 150C240 40 420 190 700 130S1180 30 1450 120V250H-10Z"/></svg>
+  <i class="anchor" id="top"></i>
+  <section class="pan p-orange hero"><div class="pi">
+    <div class="hero-top"><span id="level"></span><span id="hero-setup"></span></div>
+    <div id="hero-curve" class="hero-curve"></div>
+    <h1><span class="ln"><b>Two notes.</b></span><span class="ln"><b>One guess.</b></span></h1>
+    <div class="hero-row">
+      <p class="lead">Press a key below. Every interval draws its own shape. Learn to hear the shape, twenty guesses at a time.</p>
+      <p id="hero-name" class="tag" aria-live="polite"></p>
+      <button class="push big" data-start="classic" style="--c:#fff">Start the set</button>
     </div>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <h1>Hear<br>the gap.</h1>
-        <p class="lead">Two notes play. You name the distance between them. Twenty rounds, real instruments, and ears that get sharper every time.</p>
-        <div class="row">
-          <button class="push huge" data-start="classic" style="--c:var(--tomato)">Start 20 rounds</button>
-          <a class="btn" href="#band">Set it up first</a>
-        </div>
-        <p id="hero-setup" class="setup-line"></p>
-      </div>
-      <div class="hero-toy">
-        <div id="hero-creature" role="slider" tabindex="0" aria-label="Stretch the creature to hear each interval" aria-valuemin="1" aria-valuemax="12"></div>
-        <div id="hero-say" class="say"></div><span class="pin" data-pin style="left:50%;bottom:9%"></span>
-        <p class="drag-hint">Grab the head and stretch it</p>
-      </div>
-    </div>
-  </section>
+    <div id="hero-keys" class="keys" role="group" aria-label="Play an interval above middle C"></div>
+  </div></section>
 
-  <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+  <i class="anchor" id="lineup"></i>
+  <section class="pan p-pink"><div class="pi">
+    <h2><span class="ln"><b>Who’s on tonight?</b></span></h2>
+    <p class="lead">One act plays both notes. Book two or more and every question is a duet, kept inside the range they share.</p>
+    <div id="bill" class="bill" role="group" aria-label="Instruments"></div>
+    <div id="range" class="range"></div>
+  </div></section>
 
-  <section id="band" class="s-white">
-    <span class="pin" data-pin style="left:90%;top:90px"></span>
-    <div class="wrap">
-      <h2 class="pop">Pick your band.</h2>
-      <p class="lead pop">One instrument plays both notes. Pick two or more and every question is a duet, kept inside the range they share.</p>
-      <div id="band-grid" class="band-grid" role="group" aria-label="Instruments"></div>
-      <div class="range pop" id="range"></div>
-    </div>
-    <span class="pin" data-pin style="left:4%;bottom:14%"></span>
-  </section>
+  <i class="anchor" id="style"></i>
+  <section class="pan p-lilac"><div class="pi">
+    <h2><span class="ln"><b>Pick a style.</b></span></h2>
+    <div id="modes" class="modes" role="radiogroup" aria-label="How the notes are played"></div>
+  </div></section>
 
-  <section id="direction" class="s-sun">
-    <span class="pin" data-pin data-loop style="left:92%;top:24%"></span>
-    <div class="wrap">
-      <h2 class="pop">Up, down<br>or together?</h2>
-      <p class="lead pop">How the two notes reach you. Together is the tough one.</p>
-      <div id="mode-grid" class="mode-grid" role="radiogroup" aria-label="How the notes are played"></div>
+  <i class="anchor" id="sets"></i>
+  <section class="pan p-green"><div class="pi">
+    <h2><span class="ln"><b>Doors are open.</b></span></h2>
+    <div class="tix">
+      <article class="tk main"><div class="tk-b"><h3>Main set</h3><p id="classic-line"></p><p class="tk-best" id="classic-best"></p><button class="push big" data-start="classic" style="--c:#fff">Start the set</button></div><div class="stub"><b>20</b>rounds</div></article>
+      <article class="tk"><div class="tk-b"><h3>Soundcheck</h3><p id="weak-line"></p><button class="push" data-start="weak" style="--c:var(--lilac)">Drill my weak spots</button></div><div class="stub"><b>20</b>fixes</div></article>
+      <article class="tk"><div class="tk-b"><h3>Tonight only</h3><p id="daily-line"></p><button class="push" data-start="daily" style="--c:var(--pink)">Play tonight’s mix</button></div><div class="stub" id="daily-stub"></div></article>
     </div>
-    <span class="pin" data-pin style="left:8%;bottom:4%"></span>
-  </section>
+  </div></section>
 
-  <section id="ready" class="s-mint">
-    <span class="pin" data-pin style="left:97%;top:80px"></span>
-    <div class="wrap">
-      <h2 class="pop">Ready when you are!</h2>
-      <div class="tickets">
-        <article class="ticket big pop">
-          <div><h3>Classic</h3><p id="classic-line"></p><p class="pb" id="classic-best"></p></div>
-          <div class="t-face" id="face-classic"></div>
-          <button class="push wide" data-start="classic" style="--c:var(--tomato)">Start 20 rounds</button>
-        </article>
-        <article class="ticket pop">
-          <div><h3>Weak spots</h3><p id="weak-line"></p></div>
-          <button class="push wide" data-start="weak" style="--c:var(--grape)">Fix my weak spots</button>
-        </article>
-        <article class="ticket pop">
-          <div><h3>Mix of the day</h3><p id="daily-line"></p></div>
-          <button class="push wide" data-start="daily" style="--c:var(--pink)">Play today’s mix</button>
-        </article>
-      </div>
-    </div>
-    <span class="pin" data-pin style="left:97%;top:60%"></span>
-  </section>
+  <i class="anchor" id="wall"></i>
+  <section class="pan p-ink"><div class="pi">
+    <div class="wall-head"><h2><span class="ln"><b>The wall.</b></span></h2><p class="lead">Twelve intervals, twelve posters. They start as bare line art. Get an interval right and its poster gains ink, until it sells out.</p></div>
+    <div id="posters" class="posters"></div>
+    <div id="about" class="about" aria-live="polite"></div>
+  </div></section>
 
-  <section id="cast" class="s-sky">
-    <span class="pin" data-pin style="left:86%;top:130px"></span>
-    <div class="wrap">
-      <h2 class="pop">Meet the twelve.</h2>
-      <p class="lead pop">Every interval has a body: speaker for the low note, head for the high one, and one neck band per semitone. Tap one to hear it. Get it right in the game to grow its stars.</p>
-    </div>
-    <div class="lineup-wrap"><div id="lineup" class="lineup"></div></div>
-    <div class="wrap"><div id="cast-card" class="cast-card" aria-live="polite"></div></div>
-    <span class="pin" data-pin style="left:3%;bottom:30px"></span>
-  </section>
+  <i class="anchor" id="office"></i>
+  <section class="pan p-orange"><div class="pi">
+    <h2><span class="ln"><b>Box office.</b></span></h2>
+    <div id="flaps" class="flaps"></div>
+    <div class="nights"><div id="week" class="week"></div><p id="week-line"></p><button class="btn" data-stats>See every statistic</button></div>
+  </div></section>
 
-  <section id="numbers" class="s-grape">
-    <span class="pin" data-pin data-loop style="left:96%;top:24%"></span>
-    <div class="wrap">
-      <h2 class="pop">Your ears,<br>in numbers.</h2>
-      <div id="bignums" class="bignums"></div>
-      <div class="week-row pop"><div id="week" class="week"></div><p id="week-line"></p></div>
-      <button class="btn pop" data-stats>See every statistic</button>
-    </div>
-    <span class="pin" data-pin style="left:96%;bottom:110px"></span>
-  </section>
-
-  <section id="closing" class="s-tomato">
-    <div class="wrap closing">
-      <h2 class="pop">Got five minutes?</h2>
-      <p class="lead pop">That is all a session takes.</p>
-      <div class="socket" id="socket" data-pin><i></i></div>
-      <button class="push huge" data-start="classic" style="--c:var(--sun)">Plug in and play</button>
-    </div>
-    <div id="crowd" class="crowd" aria-hidden="true"></div>
-    <footer><div class="wrap foot"><span class="foot-mark">Pitch Pulse</span>
-      <div><a href="#band">Your band</a><a href="#direction">Direction</a><a href="#cast">The cast</a><button class="link" data-stats>Statistics</button></div>
-      <small>Instrument samples from open libraries, credited in LICENSES.md.</small></div></footer>
-  </section>
+  <section class="pan p-pink encore"><div class="pi">
+    <h2><span class="ln"><b>Encore?</b></span></h2>
+    <button class="push big" data-start="classic">One more set</button>
+    <div id="eq" class="eq" aria-hidden="true"></div>
+    <footer><b>Pitch Pulse Live</b><a href="#lineup">Line-up</a><a href="#sets">Sets</a><a href="#wall">Wall</a><button data-stats>Statistics</button><small>Instrument samples from open libraries, credited in LICENSES.md.</small></footer>
+  </div></section>
 </main>
 
 <!-- ==================== GAME ==================== -->
 <main id="game" class="screen">
-  <div class="rays" aria-hidden="true"></div>
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <header class="hud">
-    <button id="btn-quit" class="square" aria-label="Back to the home page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="btn-quit" class="ico" aria-label="Back to the home page"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     <ol id="dots" class="dots" aria-label="Rounds"></ol>
-    <div id="streak" class="streak"><svg viewBox="0 0 40 48"><path d="M20 3C23 14 37 18 35 32C34 41 27 45 20 45S6 41 5 32C4 25 9 21 11 15C13 20 16 21 17 21C20 16 18 9 20 3Z"/></svg><b id="streak-n">0</b><span id="streak-x">×1</span></div>
     <div class="score"><small>Score</small><b id="score">0</b></div>
   </header>
-  <div class="board">
-    <section class="stage">
-      <p id="who" class="who"></p>
-      <div id="stage-creature" class="stage-creature"></div>
-      <div id="say" class="say" aria-live="polite"></div>
-      <div class="stage-row">
-        <button id="btn-replay" class="push" style="--c:var(--sun)"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9z"/><path d="M17.500 8.500a5 5 0 010 7M20 6a9 9 0 010 12"/></svg>Hear it again</button>
-      </div>
-      <div id="compare" class="compare" hidden>
-        <button class="btn" id="cmp-right"></button><button class="btn" id="cmp-wrong"></button>
-      </div>
+  <div class="house">
+    <section class="screen-box">
+      <div class="sb-top"><p id="who"></p><div class="fuse" id="fuse" title="Answer before it runs out for up to 50 extra points"><span>Speed bonus</span><i></i></div></div>
+      <div id="scope" class="scope"></div>
+      <div id="scope2" class="scope second" hidden></div>
+      <div class="sb-say" aria-live="polite"><h2 id="ask"></h2><p id="detail"></p></div>
+      <div id="compare" class="compare" hidden><button class="btn" id="cmp-right"></button><button class="btn" id="cmp-wrong"></button></div>
     </section>
-    <section class="answers-side">
-      <div class="ask"><h2 id="ask">What’s the gap?</h2><div class="fuse" id="fuse" title="Answer before it runs out for up to 50 extra points"><i></i><span>Speed bonus</span></div></div>
-      <div id="answers" class="answers"></div>
-      <div class="under"><p id="next-tier"></p><button id="btn-next" class="push" style="--c:var(--tomato)">Next round</button></div>
-    </section>
+    <aside class="crowd"><div class="streak"><b id="streak-n">0</b><span>in a row</span><em id="streak-x">×1</em></div><div id="meter" class="meter" aria-hidden="true"></div><p id="next-tier"></p></aside>
   </div>
+  <div class="board"><div id="keys" class="keys" role="group" aria-label="Answers"></div>
+    <button id="btn-next" class="push big gone" style="--c:var(--orange)">Next</button></div>
 </main>
 
 <!-- ==================== RESULTS ==================== -->
 <main id="results" class="screen">
-  <div class="wrap res">
-    <div class="res-top">
-      <div id="res-creature" class="res-creature"></div>
-      <div class="res-head"><h1 id="res-title" tabindex="-1"></h1><p id="res-sub" class="lead"></p>
-        <div class="res-big"><div><b id="res-correct">0</b><span>of 20 right</span></div><div><b id="res-points">0</b><span id="res-best"></span></div><div><b id="res-streak">0</b><span>best streak</span></div></div>
-        <ol id="res-dots" class="dots"></ol>
-        <div class="row"><button class="push huge" id="btn-again" style="--c:var(--tomato)">One more set</button><button class="btn" id="btn-home">Home</button><button class="btn" data-stats>Statistics</button><button class="btn" id="btn-copy">Copy result</button></div>
-      </div>
-    </div>
-    <div class="res-grid">
-      <section class="panel xp" id="xp"></section>
-      <section class="panel" id="grown"></section>
-      <section class="panel span2" id="misses"></section>
-      <section class="panel span2"><h3>By interval</h3><div id="res-by" class="res-by"></div></section>
-    </div>
+  <div class="res">
+    <section class="bigshot"><div class="bs-num"><b id="res-correct">0</b><span>/20</span></div>
+      <div class="bs-txt"><h1 id="res-title" tabindex="-1"></h1><p id="res-sub" class="lead"></p>
+        <div class="bs-row"><p><b id="res-points">0</b><span id="res-best"></span></p><p><b id="res-streak">0</b><span>best streak</span></p></div>
+        <div class="acts"><button class="push big" id="btn-again">Encore</button><button class="btn" id="btn-home">Home</button><button class="btn" data-stats>Statistics</button><button class="btn" id="btn-copy">Copy result</button></div></div></section>
+    <section class="sheet xp" id="xp"></section>
+    <section class="sheet setlist"><h3>Tonight’s set list</h3><p>Tap any song to hear it again. On the ones you missed, tap your answer to compare.</p><ol id="setlist"></ol></section>
+    <section class="sheet inked" id="inked"></section>
   </div>
 </main>
 
 <!-- ==================== STATISTICS ==================== -->
 <main id="stats" class="screen">
-  <div class="wrap st">
-    <div class="st-head"><button id="btn-stats-back" class="square" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 tabindex="-1">Your ears, in numbers.</h1></div>
-    <p id="st-sum" class="lead"></p>
+  <div class="st">
+    <header><button id="btn-stats-back" class="ico" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><h1 tabindex="-1">Box office.</h1><p id="st-sum"></p></header>
     <div id="st-body"></div>
   </div>
 </main>
 
 <div id="slam" aria-live="polite"></div>
-<div id="peek" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
-<div id="iris" aria-hidden="true"><i></i><i></i><i></i></div>
-<div id="loader" role="status" hidden><div id="loader-creature"></div><p id="loader-text"></p><button id="loader-close" class="btn" hidden>Back</button></div>
+<div id="shut" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="loader" role="status" hidden><div class="reel" aria-hidden="true"></div><p id="loader-text"></p><button id="loader-close" class="btn" hidden>Back</button></div>
 <div id="toast" role="status"></div>
 
 <script src="js/core/data.js"></script>
 <script src="js/core/audio.js"></script>
 <script src="js/core/store.js"></script>
 <script src="js/core/game.js"></script>
-<script src="js/creature.js"></script>
-<script src="js/icons.js"></script>
+<script src="js/curve.js"></script>
 <script src="js/fx.js"></script>
+<script src="js/keys.js"></script>
 <script src="js/home.js"></script>
 <script src="js/stats.js"></script>
 <script src="js/play.js"></script>
